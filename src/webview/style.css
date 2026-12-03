@@ -1,0 +1,199 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px 0 8px;
+  box-sizing: border-box;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+  user-select: none;
+}
+
+.search-container {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 6px;
+  padding-right: 3px;
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent);
+}
+
+.search-container:focus-within {
+  border-color: var(--vscode-focusBorder);
+}
+
+.search-container.error {
+  border-color: var(--vscode-inputValidation-errorBorder, #f14c4c);
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  background: transparent;
+  color: var(--vscode-input-foreground);
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  color: var(--vscode-icon-foreground);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px !important;
+}
+
+.toggle-btn:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+.toggle-btn.active {
+  background: var(--vscode-inputOption-activeBackground);
+  color: var(--vscode-inputOption-activeForeground);
+  border-color: var(--vscode-inputOption-activeBorder);
+}
+
+ul {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  list-style: none;
+  padding: 0 0 8px 0;
+  margin: 0;
+  outline: none;
+}
+
+/* ツリーにフォーカスがあるときの選択行の強調 */
+ul:focus li.selected {
+  background: var(--vscode-list-activeSelectionBackground);
+  color: var(--vscode-list-activeSelectionForeground);
+}
+
+/* ツリーからフォーカスが外れているときの選択行（少し控えめな色） */
+ul:not(:focus) li.selected {
+  background: var(--vscode-list-inactiveSelectionBackground);
+  color: var(--vscode-foreground);
+}
+
+ul:not(:focus) li.selected .chevron,
+ul:not(:focus) li.selected .item-icon {
+  color: inherit !important;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  cursor: pointer;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+li:hover {
+  background: var(--vscode-list-hoverBackground);
+}
+
+li.selected .chevron,
+li.selected .item-icon {
+  color: var(--vscode-list-activeSelectionForeground) !important;
+}
+
+li.folder-row {
+  cursor: default;
+  color: var(--vscode-descriptionForeground);
+  font-size: 0.92em;
+}
+
+li.folder-row:hover {
+  background: transparent;
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 14px !important;
+  color: var(--vscode-icon-foreground);
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+.file-indent {
+  display: inline-block;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 15px !important;
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+
+.icon-folder { color: #dcb67a; }
+.icon-folder-src { color: #68b0ab; }
+.icon-folder-comp { color: #569cd6; }
+.icon-folder-test { color: #4ec9b0; }
+.icon-ts { color: #3178c6; }
+.icon-js { color: #f1e05a; }
+.icon-html { color: #e34c26; }
+.icon-css { color: #563d7c; }
+.icon-json { color: #cbcb41; }
+.icon-md { color: #519aba; }
+.icon-img { color: #a074c4; }
+.icon-config { color: #858585; }
+.icon-default { color: var(--vscode-icon-foreground); }
+
+.folder-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-name {
+  flex-shrink: 0;
+  margin-right: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-message {
+  padding: 6px 8px;
+  color: var(--vscode-descriptionForeground);
+  font-size: 0.9em;
+  text-align: center;
+}

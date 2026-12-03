@@ -1,0 +1,105 @@
+{
+  "name": "explorer-tree-filter",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "joycoach",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joycoach/explorer-tree-filter"
+  },
+  "keywords": [
+    "explorer",
+    "filter",
+    "search",
+    "tree",
+    "file finder"
+  ],
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "explorerTreeFilter.view",
+          "name": "%view.name%",
+          "icon": "$(filter)"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "explorerTreeFilter.focusSearch",
+        "title": "%command.focusSearch.title%",
+        "category": "Explorer Tree Filter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "explorerTreeFilter.focusSearch",
+        "key": "ctrl+e ctrl+f",
+        "mac": "cmd+e cmd+f"
+      }
+    ],
+    "configuration": {
+      "title": "Explorer Tree Filter",
+      "properties": {
+        "explorerTreeFilter.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/build/**",
+            "**/.next/**",
+            "**/vendor/**"
+          ],
+          "description": "%config.exclude.description%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.146.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.46-24"
+  },
+  "allowScripts": {
+    "@vscode/vsce-sign@2.1.1": true
+  }
+}

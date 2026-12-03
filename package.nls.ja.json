@@ -1,0 +1,7 @@
+{
+  "displayName": "Explorer Tree Filter",
+  "description": "フォルダツリー構造を保ったまま、エクスプローラーのサイドバーでファイルをリアルタイムに絞り込みます。",
+  "view.name": "ファイルフィルター",
+  "command.focusSearch.title": "検索ボックスにフォーカス",
+  "config.exclude.description": "インデックス作成から除外するファイルおよびフォルダーの glob パターン。"
+}

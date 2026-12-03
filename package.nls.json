@@ -1,0 +1,7 @@
+{
+  "displayName": "Explorer Tree Filter",
+  "description": "Fast, real-time file filtering in the VS Code Explorer with full keyboard navigation and tree view.",
+  "view.name": "File Filter",
+  "command.focusSearch.title": "Focus Search Box",
+  "config.exclude.description": "Glob patterns of files and folders to exclude from indexing."
+}

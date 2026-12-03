@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="{{codiconUri}}">
+  <link rel="stylesheet" href="{{styleUri}}">
+</head>
+<body>
+  <div class="search-container" id="searchContainer">
+    <input type="text" class="search-box" id="searchInput" placeholder="{{searchPlaceholder}}" />
+    <div class="search-controls">
+      <button type="button" class="toggle-btn codicon codicon-case-sensitive" id="btnCase" title="{{matchCaseTitle}}"></button>
+      <button type="button" class="toggle-btn codicon codicon-regex" id="btnRegex" title="{{useRegexTitle}}"></button>
+    </div>
+  </div>
+  <ul id="resultList" tabindex="0" style="display: none;"></ul>
+  <div class="empty-message" id="emptyMessage" data-empty="{{emptySearch}}" data-no-results="{{noResults}}">{{emptySearch}}</div>
+  <script src="{{iconsUri}}"></script>
+  <script src="{{treeUri}}"></script>
+  <script src="{{mainUri}}"></script>
+</body>
+</html>
